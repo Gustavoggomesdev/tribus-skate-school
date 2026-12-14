@@ -81,7 +81,8 @@ header,.hero{color:var(--cal)}
 .tira figcaption{font:900 1.8rem var(--d);padding-top:10px}
 .tira .foto img,.hero-foto img{transition:scale .6s,filter .6s}
 .tira figure:hover img{scale:1.05;filter:none}
-.final>.foto{position:absolute;inset:0;z-index:-1;background:none;mix-blend-mode:multiply;opacity:.7}
+.final>.foto{position:absolute;inset:0;z-index:0;background:none;mix-blend-mode:multiply;opacity:.7}
+.final>h2,.final>p,.final>.btn{position:relative;z-index:1}
 .final .btn{background:var(--cal);color:var(--asfalto);font-size:1.2rem;padding:22px 36px}
 .rev{clip-path:inset(0 0 92% 0);transition:clip-path 1.1s cubic-bezier(.7,0,.2,1)}
 .rev:nth-of-type(even){clip-path:inset(0 92% 0 0)}
@@ -107,9 +108,10 @@ header,.hero{color:var(--cal)}
  .hero .hero-foto{opacity:.55}
  .lado{display:none}
  .selo{left:auto;right:16px;top:76px}
- .fita{font-size:1.4rem}
+ .fita{width:101.5%;margin-right:-.75%;margin-left:-.75%;font-size:1.4rem;transform:rotate(-2deg) scale(.98)}
  .familia h2{margin-left:0}
  .familia .pilha{margin:0 calc(var(--x)*-1) 0 0}
+ .familia .pilha .b{right:12px}
  .tira{scroll-snap-type:x mandatory}
  .tira figure,.tira figure:nth-child(even){width:78vw;scroll-snap-align:center}
  .tira figure:nth-child(even){margin-top:48px}
