@@ -73,8 +73,13 @@ header,.hero{color:var(--cal)}
 .familia h2{margin-left:-14vw;position:relative;z-index:2}
 .rolo{background:var(--asfalto);color:var(--cal);padding-left:0;padding-right:0}
 .rolo>p,.rolo h2{margin-left:var(--x)}
-.tira{display:flex;gap:2vw;overflow-x:auto;padding:0 var(--x) 20px;align-items:flex-start;scrollbar-width:thin}
-.tira figure{flex:none;width:30vw}
+.tira{display:flex;gap:2vw;overflow-x:auto;padding:0 var(--x) 20px;align-items:flex-start;scrollbar-width:none}
+.tira::-webkit-scrollbar{display:none}
+.tira-pontos{display:flex;justify-content:center;gap:10px;margin:12px var(--x) 0}
+.tira-ponto{width:9px;height:9px;padding:0;border:0;border-radius:50%;background:#f3f2ed55;cursor:pointer;transition:background .3s,transform .3s}
+.tira-ponto[aria-current="true"]{background:var(--madeira);transform:scale(1.35)}
+.tira figure{flex:none;width:30vw;opacity:.78;transform:scale(.97);transition:opacity .7s ease,transform .7s cubic-bezier(.22,.61,.36,1)}
+.tira figure.ativo{opacity:1;transform:scale(1)}
 .tira .foto{aspect-ratio:3/4}
 .tira figure:nth-child(even){width:48vw;margin-top:9vw}
 .tira figure:nth-child(even) .foto{aspect-ratio:3/2}
@@ -118,3 +123,4 @@ header,.hero{color:var(--cal)}
  footer nav{gap:16px 24px}
 }
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+.tira.animando{scroll-snap-type:none}
