@@ -25,6 +25,27 @@ window.Tribus.iniciarSkate = (hero, calmo) => {
       gc.fillStyle = (x+y)%3 ? '#242523' : '#30312f';
       gc.fillRect(x,y,1.5,1.5);
     }
+    gc.textAlign = 'center'; gc.textBaseline = 'middle';
+    gc.font = '900 118px "Big Shoulders Display", Impact';
+    gc.fillStyle = '#30312e'; gc.fillText('SKATE SCHOOL',516,132,920);
+    gc.fillStyle = '#999a92'; gc.fillText('SKATE SCHOOL',512,128,920);
+    let seed = 1701;
+    const aleatorio = () => {
+      seed = (seed*1664525 + 1013904223) >>> 0;
+      return seed / 4294967296;
+    };
+    for (let i=0;i<900;i++) {
+      gc.fillStyle = i%3 ? '#242523' : '#353632';
+      gc.fillRect(aleatorio()*1024,aleatorio()*256,.5+aleatorio()*1.5,.5+aleatorio());
+    }
+    gc.fillStyle = '#242523';
+    for (let i=0;i<320;i++) {
+      gc.save();
+      gc.translate(60+aleatorio()*904,68+aleatorio()*120);
+      gc.rotate((aleatorio()-.5)*.8);
+      gc.fillRect(0,0,.7+aleatorio()*4,.4+aleatorio()*1.5);
+      gc.restore();
+    }
     gripTex.needsUpdate = true;
   };
   pinta();
@@ -107,7 +128,7 @@ window.Tribus.iniciarSkate = (hero, calmo) => {
     if (!forcar && (!visivel || t === ultimo)) return;
     ultimo = t;
     // gira no eixo do shape, como um flip conduzido pela rolagem
-    skate.rotation.set(-1.15 + t*Math.PI*4, -.25 + t*.7, .22 - t*.5);
+    skate.rotation.set(1.15 + t*Math.PI*4, -.25 + t*.7, .22 - t*.5);
     r.render(cena, cam);
   };
   const ajusta = () => {
