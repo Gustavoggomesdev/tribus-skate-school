@@ -49,7 +49,7 @@ window.Tribus.iniciarSkate = (hero, calmo) => {
     if (!forcar && (!visivel || t === ultimo)) return;
     ultimo = t;
     // gira no eixo do shape, como um flip conduzido pela rolagem
-    skate.rotation.set(1.15 + t*Math.PI*2, -.25 + t*.7, .22 - t*.5);
+    skate.rotation.set(1.15 + t*Math.PI*4, -.25 + t*.7, .22 - t*.5);
     r.render(cena, cam);
   };
   const ajusta = () => {

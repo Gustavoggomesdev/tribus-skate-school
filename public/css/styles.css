@@ -93,15 +93,17 @@ header,.hero{color:var(--cal)}
  header nav{display:none}
  .hero{justify-content:flex-start;padding-top:80px}
  h1{margin-top:6svh;font-size:33vw}
- #skate{top:24%;height:46%}
+ #skate{left:8%;top:24%;width:84%;height:39%}
  .hero-base{margin-top:auto}
  .sobre,.familia{grid-template-columns:1fr}
  .sobre .foto{margin-top:0;width:88%;order:-1}
  .larga{height:70svh}
  .passos{grid-template-columns:1fr;border-left:6px solid var(--madeira);padding-left:22px}
  .passos li{margin:0!important}
+ .linha,.linha:nth-child(even){flex-direction:column;align-items:flex-start}
+ .linha h3{font-size:clamp(2.4rem,11vw,4.2rem)}
  .rampa{display:none}
- .zap{left:16px;text-align:center}
+ .zap{left:auto;right:16px;width:max-content;max-width:calc(100vw - 32px);padding:14px 20px;font-size:1rem}
  .hero .hero-foto{opacity:.55}
  .lado{display:none}
  .selo{left:auto;right:16px;top:76px}
@@ -111,5 +113,6 @@ header,.hero{color:var(--cal)}
  .tira{scroll-snap-type:x mandatory}
  .tira figure,.tira figure:nth-child(even){width:78vw;scroll-snap-align:center}
  .tira figure:nth-child(even){margin-top:48px}
+ footer nav{gap:16px 24px}
 }
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
