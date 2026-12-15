@@ -12,12 +12,13 @@ window.Tribus.iniciarSkate = (hero, calmo) => {
   const c = arte.getContext('2d'), tex = new THREE.CanvasTexture(arte);
   const gripCanvas = document.createElement('canvas'); gripCanvas.width = 1024; gripCanvas.height = 256;
   const gc = gripCanvas.getContext('2d'), gripTex = new THREE.CanvasTexture(gripCanvas);
+  const logo = new Image();
+  logo.src = 'assets/logo.png';
   const pinta = () => {
     c.fillStyle = '#b4522f'; c.fillRect(0,0,1024,256);
     c.fillStyle = '#b4522f'; c.fillRect(170,0,60,256); c.fillStyle = '#b4522f'; c.fillRect(794,0,60,256);
     c.fillStyle = '#f3f2ed'; c.font = '900 170px "Big Shoulders Display", Impact';
-    c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText('TRIBUS',512,138);
-    c.fillStyle = '#f3f2ed'; c.font = '600 24px Figtree, sans-serif'; c.fillText('TOCANTINS',512,224);
+    c.drawImage(logo, 362, 1, 300, 250);
     tex.needsUpdate = true;
 
     gc.fillStyle = '#191a19'; gc.fillRect(0,0,1024,256);
