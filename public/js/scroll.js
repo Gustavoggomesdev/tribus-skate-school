@@ -3,6 +3,7 @@ window.Tribus.iniciarScroll = (hero, calmo, desenha) => {
   const $ = s => [...document.querySelectorAll(s)];
   const zap = document.querySelector('.zap'), tira = document.querySelector('.tira'), fita = document.querySelector('.fita div');
   const fotos = $('[data-par]'), palavras = $('[data-dx]'), traco = document.getElementById('traco');
+  const videoScroll = document.querySelector('.video-scroll');
   const limita = v => Math.max(-1, Math.min(1, v));
   const pos = b => (b.top + b.height/2 - innerHeight/2) / innerHeight;
   const caixa = el => el.getBoundingClientRect();
@@ -21,7 +22,7 @@ window.Tribus.iniciarScroll = (hero, calmo, desenha) => {
     return ponto;
   });
   tira.after(indicadores);
-  let slideAtual = 0, autoplay = null, retomar = null, sincronizar = null, animacao = null;
+  let slideAtual = 0, autoplay = null, retomar = null, sincronizar = null, animacao = null, observadorVideo = null;
   let tiraVisivel = !('IntersectionObserver' in window);
   const pararAutoplay = () => { clearInterval(autoplay); autoplay = null; };
   const pararTransicao = () => {
@@ -132,6 +133,20 @@ window.Tribus.iniciarScroll = (hero, calmo, desenha) => {
     const f = fotos.map(el => limita(pos(caixa(el.parentElement))));
     const p = palavras.map(el => limita(pos(caixa(el.parentElement))));
     const rampa = pos(caixa(traco.ownerSVGElement));
+    if (videoScroll && videoScroll.readyState >= 2 && Number.isFinite(videoScroll.duration)) {
+      const r = caixa(videoScroll.parentElement);
+      const progresso = Math.max(0, Math.min(1, (innerHeight - r.top) / (innerHeight + r.height)));
+      const tempo = progresso * videoScroll.duration;
+      let disponivel = false;
+      for (let i = 0; i < videoScroll.seekable.length; i++) {
+        if (tempo >= videoScroll.seekable.start(i) && tempo <= videoScroll.seekable.end(i)) {
+          disponivel = true;
+          break;
+        }
+      }
+      if (disponivel && Math.abs(videoScroll.currentTime - tempo) > 1 / 60)
+        videoScroll.currentTime = tempo;
+    }
     const meia = fita.offsetWidth/2;
     const amp = Math.min(60, innerWidth*.04);
     fotos.forEach((el, i) => el.style.transform = 'translateY(' + f[i]*-6 + '%)');
@@ -140,19 +155,44 @@ window.Tribus.iniciarScroll = (hero, calmo, desenha) => {
     if (meia) fita.style.transform = 'translateX(' + -(y*.25 % meia) + 'px)';
   };
   const pede = () => { if (!pendente) { pendente = true; requestAnimationFrame(quadro); } };
+  const carregaVideo = () => {
+    if (!videoScroll || videoScroll.preload === 'auto') return;
+    videoScroll.preload = 'auto';
+    videoScroll.load();
+  };
+  const observaVideo = () => {
+    if (!videoScroll || calmo.matches || videoScroll.preload === 'auto') return;
+    if ('IntersectionObserver' in window) {
+      observadorVideo = new IntersectionObserver(([e]) => {
+        if (!e.isIntersecting) return;
+        carregaVideo();
+        observadorVideo.disconnect();
+        observadorVideo = null;
+      }, {rootMargin:innerHeight + 'px 0px'});
+      observadorVideo.observe(videoScroll);
+    } else carregaVideo();
+  };
+  ['loadedmetadata','loadeddata','canplay','progress','seeked'].forEach(evento => videoScroll?.addEventListener(evento, pede));
   addEventListener('scroll', pede, {passive:true});
   addEventListener('resize', pede, {passive:true});
   calmo.addEventListener?.('change', () => {
     if (calmo.matches) {
       pararAutoplay();
       pararTransicao();
+      observadorVideo?.disconnect();
+      observadorVideo = null;
+      if (videoScroll && videoScroll.readyState >= 1) videoScroll.currentTime = 0;
       [...fotos, fita].forEach(el => el.style.transform = '');
       palavras.forEach(el => el.style.removeProperty('--dx'));
       traco.style.removeProperty('--traco');
       $('.rev').forEach(el => el.classList.remove('rev'));
       if (desenha) desenha(true);
-    } else iniciaAutoplay();
+    } else {
+      iniciaAutoplay();
+      observaVideo();
+    }
     pede();
   });
+  observaVideo();
   pede();
 };
