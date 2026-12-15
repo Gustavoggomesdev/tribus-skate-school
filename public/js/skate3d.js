@@ -13,8 +13,8 @@ window.Tribus.iniciarSkate = (hero, calmo) => {
   const gripCanvas = document.createElement('canvas'); gripCanvas.width = 1024; gripCanvas.height = 256;
   const gc = gripCanvas.getContext('2d'), gripTex = new THREE.CanvasTexture(gripCanvas);
   const pinta = () => {
-    c.fillStyle = '#2333b8'; c.fillRect(0,0,1024,256);
-    c.fillStyle = '#b4522f'; c.fillRect(170,0,60,256); c.fillStyle = '#525735'; c.fillRect(794,0,60,256);
+    c.fillStyle = '#b4522f'; c.fillRect(0,0,1024,256);
+    c.fillStyle = '#b4522f'; c.fillRect(170,0,60,256); c.fillStyle = '#b4522f'; c.fillRect(794,0,60,256);
     c.fillStyle = '#f3f2ed'; c.font = '900 170px "Big Shoulders Display", Impact';
     c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText('SCHOOL',512,138);
     c.fillStyle = '#f3f2ed'; c.font = '600 24px Figtree, sans-serif'; c.fillText('TOCANTINS',512,224);
