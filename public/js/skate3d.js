@@ -15,8 +15,8 @@ window.Tribus.iniciarSkate = (hero, calmo) => {
   const logo = new Image();
   logo.src = 'assets/logo.png';
   const pinta = () => {
-    c.fillStyle = '#b4522f'; c.fillRect(0,0,1024,256);
-    c.fillStyle = '#b4522f'; c.fillRect(170,0,60,256); c.fillStyle = '#b4522f'; c.fillRect(794,0,60,256);
+    c.fillStyle = '#1c278d'; c.fillRect(0,0,1024,256);
+    c.fillStyle = '#1c278d'; c.fillRect(170,0,60,256); c.fillStyle = '#1c278d'; c.fillRect(794,0,60,256);
     c.fillStyle = '#f3f2ed'; c.font = '900 170px "Big Shoulders Display", Impact';
     c.drawImage(logo, 362, 1, 300, 250);
     tex.needsUpdate = true;
